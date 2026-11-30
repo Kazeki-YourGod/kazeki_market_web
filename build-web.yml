@@ -1,0 +1,43 @@
+# Код GitHub руу орох бүрт Flutter web хувилбарыг автоматаар бэлдэнэ.
+# 1) Netlify Drop-д чирж оруулах "kazeki-web" файлыг Actions хэсэгт гаргана.
+# 2) NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID нууц утга тохируулсан бол Netlify руу автоматаар нийтэлнэ.
+name: Build web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Web платформ нэмэх
+        run: |
+          flutter create . --platforms web --project-name kazeki_market
+          rm -rf test
+          sed -i 's|<title>.*</title>|<title>Kazeki Market</title>|' web/index.html
+
+      - name: Web build
+        run: |
+          flutter pub get
+          flutter build web --release --base-href /
+
+      - name: Netlify Drop-д зориулсан файл
+        uses: actions/upload-artifact@v4
+        with:
+          name: kazeki-web
+          path: build/web
+
+      - name: Netlify руу автоматаар нийтлэх (сонголттой)
+        if: ${{ env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' }}
+        run: npx --yes netlify-cli deploy --dir=build/web --prod
