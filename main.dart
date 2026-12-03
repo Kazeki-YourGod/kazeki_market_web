@@ -57,23 +57,23 @@ class KColors {
 
 class KTheme {
   static ThemeData get dark => ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: KColors.bg,
-        colorScheme: const ColorScheme.dark(
-          primary: KColors.green,
-          surface: KColors.bg,
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: KColors.bgDark,
-          elevation: 0,
-        ),
-        snackBarTheme: const SnackBarThemeData(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: KColors.panel,
-          contentTextStyle: TextStyle(color: Colors.white, fontSize: 15),
-        ),
-        useMaterial3: true,
-      );
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: KColors.bg,
+    colorScheme: const ColorScheme.dark(
+      primary: KColors.green,
+      surface: KColors.bg,
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: KColors.bgDark,
+      elevation: 0,
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: KColors.panel,
+      contentTextStyle: TextStyle(color: Colors.white, fontSize: 15),
+    ),
+    useMaterial3: true,
+  );
 }
 
 /// 1000000 -> "1,000,000₮"
@@ -113,64 +113,64 @@ enum Wear { fn, mw, ft, ww, bs, none }
 
 extension WearX on Wear {
   String get short => switch (this) {
-        Wear.fn => 'FN',
-        Wear.mw => 'MW',
-        Wear.ft => 'FT',
-        Wear.ww => 'WW',
-        Wear.bs => 'BS',
-        Wear.none => '',
-      };
+    Wear.fn => 'FN',
+    Wear.mw => 'MW',
+    Wear.ft => 'FT',
+    Wear.ww => 'WW',
+    Wear.bs => 'BS',
+    Wear.none => '',
+  };
 
   String get full => switch (this) {
-        Wear.fn => 'Шинэ',
-        Wear.mw => 'Бага элэгдсэн',
-        Wear.ft => 'Дунд элэгдсэн',
-        Wear.ww => 'Их элэгдсэн',
-        Wear.bs => 'Хэт элэгдсэн',
-        Wear.none => '',
-      };
+    Wear.fn => 'Шинэ',
+    Wear.mw => 'Бага элэгдсэн',
+    Wear.ft => 'Дунд элэгдсэн',
+    Wear.ww => 'Их элэгдсэн',
+    Wear.bs => 'Хэт элэгдсэн',
+    Wear.none => '',
+  };
 }
 
 enum ItemType { weapon, knife, container, charm, music }
 
 extension ItemTypeX on ItemType {
   String get label => switch (this) {
-        ItemType.weapon => 'Зэвсэг',
-        ItemType.knife => 'Хутга',
-        ItemType.container => 'Кейс',
-        ItemType.charm => 'Чимэглэл',
-        ItemType.music => 'Хөгжим',
-      };
+    ItemType.weapon => 'Зэвсэг',
+    ItemType.knife => 'Хутга',
+    ItemType.container => 'Кейс',
+    ItemType.charm => 'Чимэглэл',
+    ItemType.music => 'Хөгжим',
+  };
 
   IconData get icon => switch (this) {
-        ItemType.weapon => Icons.sports_esports,
-        ItemType.knife => Icons.content_cut,
-        ItemType.container => Icons.inventory_2,
-        ItemType.charm => Icons.key,
-        ItemType.music => Icons.album,
-      };
+    ItemType.weapon => Icons.sports_esports,
+    ItemType.knife => Icons.content_cut,
+    ItemType.container => Icons.inventory_2,
+    ItemType.charm => Icons.key,
+    ItemType.music => Icons.album,
+  };
 }
 
 enum Rarity { consumer, industrial, milspec, restricted, classified, covert }
 
 extension RarityX on Rarity {
   String get label => switch (this) {
-        Rarity.consumer => 'Хэрэглээний зэрэг',
-        Rarity.industrial => 'Үйлдвэрийн зэрэг',
-        Rarity.milspec => 'Цэргийн зэрэг',
-        Rarity.restricted => 'Хязгаарлагдмал',
-        Rarity.classified => 'Нууцлагдсан',
-        Rarity.covert => 'Онц нууц',
-      };
+    Rarity.consumer => 'Хэрэглээний зэрэг',
+    Rarity.industrial => 'Үйлдвэрийн зэрэг',
+    Rarity.milspec => 'Цэргийн зэрэг',
+    Rarity.restricted => 'Хязгаарлагдмал',
+    Rarity.classified => 'Нууцлагдсан',
+    Rarity.covert => 'Онц нууц',
+  };
 
   Color get color => switch (this) {
-        Rarity.consumer => const Color(0xFFB0C3D9),
-        Rarity.industrial => const Color(0xFF5E98D9),
-        Rarity.milspec => const Color(0xFF4B69FF),
-        Rarity.restricted => const Color(0xFF8847FF),
-        Rarity.classified => const Color(0xFFD32CE6),
-        Rarity.covert => const Color(0xFFEB4B4B),
-      };
+    Rarity.consumer => const Color(0xFFB0C3D9),
+    Rarity.industrial => const Color(0xFF5E98D9),
+    Rarity.milspec => const Color(0xFF4B69FF),
+    Rarity.restricted => const Color(0xFF8847FF),
+    Rarity.classified => const Color(0xFFD32CE6),
+    Rarity.covert => const Color(0xFFEB4B4B),
+  };
 }
 
 class Item {
@@ -216,21 +216,21 @@ class Item {
       wear == Wear.none ? rarity.label : '${wear.full} · ${rarity.label}';
 
   Item copyWith({int? price, String? seller, bool? bargain}) => Item(
-        id: id,
-        name: name,
-        type: type,
-        wear: wear,
-        rarity: rarity,
-        price: price ?? this.price,
-        steamPrice: steamPrice,
-        changePercent: changePercent,
-        floatValue: floatValue,
-        paintSeed: paintSeed,
-        statTrak: statTrak,
-        stickers: stickers,
-        seller: seller ?? this.seller,
-        bargain: bargain ?? this.bargain,
-      );
+    id: id,
+    name: name,
+    type: type,
+    wear: wear,
+    rarity: rarity,
+    price: price ?? this.price,
+    steamPrice: steamPrice,
+    changePercent: changePercent,
+    floatValue: floatValue,
+    paintSeed: paintSeed,
+    statTrak: statTrak,
+    stickers: stickers,
+    seller: seller ?? this.seller,
+    bargain: bargain ?? this.bargain,
+  );
 }
 
 class Txn {
@@ -244,34 +244,34 @@ enum TradeKind { sell, buy, bargain }
 
 extension TradeKindX on TradeKind {
   String get label => switch (this) {
-        TradeKind.sell => 'Зарах',
-        TradeKind.buy => 'Авах',
-        TradeKind.bargain => 'Тохиролцоо',
-      };
+    TradeKind.sell => 'Зарах',
+    TradeKind.buy => 'Авах',
+    TradeKind.bargain => 'Тохиролцоо',
+  };
 
   IconData get icon => switch (this) {
-        TradeKind.sell => Icons.upload,
-        TradeKind.buy => Icons.download,
-        TradeKind.bargain => Icons.handshake,
-      };
+    TradeKind.sell => Icons.upload,
+    TradeKind.buy => Icons.download,
+    TradeKind.bargain => Icons.handshake,
+  };
 }
 
 enum TradeStatus { done, pending, rejected, cancelled }
 
 extension TradeStatusX on TradeStatus {
   String get label => switch (this) {
-        TradeStatus.done => 'Амжилттай',
-        TradeStatus.pending => 'Хүлээгдэж буй',
-        TradeStatus.rejected => 'Татгалзсан',
-        TradeStatus.cancelled => 'Цуцалсан',
-      };
+    TradeStatus.done => 'Амжилттай',
+    TradeStatus.pending => 'Хүлээгдэж буй',
+    TradeStatus.rejected => 'Татгалзсан',
+    TradeStatus.cancelled => 'Цуцалсан',
+  };
 
   Color get color => switch (this) {
-        TradeStatus.done => KColors.greenText,
-        TradeStatus.pending => KColors.orange,
-        TradeStatus.rejected => KColors.red,
-        TradeStatus.cancelled => KColors.textGrey,
-      };
+    TradeStatus.done => KColors.greenText,
+    TradeStatus.pending => KColors.orange,
+    TradeStatus.rejected => KColors.red,
+    TradeStatus.cancelled => KColors.textGrey,
+  };
 }
 
 class TradeRec {
@@ -530,16 +530,13 @@ const seedInventory = <Item>[
     paintSeed: 118,
   ),
 ];
-
-// ============================================================
 // Аппын нэгдсэн төлөв (данс, агуулах, арилжаа...)
-// ============================================================
 
 final app = AppState();
 
 class AppState extends ChangeNotifier {
   bool loggedIn = false;
-  String username = 'tugsuu';
+  String username = '';
   String email = '';
   String phone = '';
   final String steamId = '76561199282809455';
@@ -604,12 +601,17 @@ class AppState extends ChangeNotifier {
     if (name.trim().isNotEmpty) username = name.trim();
     loggedIn = true;
     if (messages.isEmpty) {
-      _msg('Тавтай морил!',
-          'Kazeki Market-д тавтай морил, $username. Эхлээд профайлаас дансаа цэнэглээрэй.');
+      _msg(
+        'Тавтай морил!',
+        'Kazeki Market-д тавтай морил, $username. Эхлээд профайлаас дансаа цэнэглээрэй.',
+      );
     }
     _ticker?.cancel();
     // 30 секунд тутамд зах зээлд шинэ бараа нэмэгдэнэ
-    _ticker = Timer.periodic(const Duration(seconds: 30), (_) => refreshMarket());
+    _ticker = Timer.periodic(
+      const Duration(seconds: 30),
+      (_) => refreshMarket(),
+    );
     notifyListeners();
   }
 
@@ -678,7 +680,10 @@ class AppState extends ChangeNotifier {
     saved.remove(item.id);
     inventory.insert(0, item.copyWith(price: 0, seller: username));
     _txn('Худалдан авалт: ${item.name}', -p);
-    trades.insert(0, TradeRec(kind, item.name, p, TradeStatus.done, DateTime.now()));
+    trades.insert(
+      0,
+      TradeRec(kind, item.name, p, TradeStatus.done, DateTime.now()),
+    );
     _msg('Худалдан авалт амжилттай', '${item.name} таны агуулахад орлоо.');
     notifyListeners();
     return null;
@@ -693,11 +698,25 @@ class AppState extends ChangeNotifier {
       if (err != null) return (false, err);
       return (true, 'Худалдагч зөвшөөрлөө! ${formatMnt(price)}-өөр авлаа.');
     }
-    trades.insert(0,
-        TradeRec(TradeKind.bargain, item.name, price, TradeStatus.rejected, DateTime.now()));
-    _msg('Санал татгалзсан', '${item.name}: ${formatMnt(price)} саналыг худалдагч хүлээж аваагүй.');
+    trades.insert(
+      0,
+      TradeRec(
+        TradeKind.bargain,
+        item.name,
+        price,
+        TradeStatus.rejected,
+        DateTime.now(),
+      ),
+    );
+    _msg(
+      'Санал татгалзсан',
+      '${item.name}: ${formatMnt(price)} саналыг худалдагч хүлээж аваагүй.',
+    );
     notifyListeners();
-    return (false, 'Худалдагч татгалзлаа. ${formatMnt(min)}-аас дээш санал болгоно уу.');
+    return (
+      false,
+      'Худалдагч татгалзлаа. ${formatMnt(min)}-аас дээш санал болгоно уу.',
+    );
   }
 
   // ---- Зарах ----
@@ -705,7 +724,13 @@ class AppState extends ChangeNotifier {
     inventory.remove(item);
     final l = item.copyWith(price: price, seller: username, bargain: bargain);
     listings.insert(0, l);
-    final rec = TradeRec(TradeKind.sell, item.name, price, TradeStatus.pending, DateTime.now());
+    final rec = TradeRec(
+      TradeKind.sell,
+      item.name,
+      price,
+      TradeStatus.pending,
+      DateTime.now(),
+    );
     trades.insert(0, rec);
     _listingRec[l] = rec;
     notifyListeners();
@@ -724,8 +749,10 @@ class AppState extends ChangeNotifier {
     rec?.status = TradeStatus.done;
     final income = (l.price * (1 - feeRate)).floor();
     pending += income;
-    _msg('Бараа зарагдлаа',
-        '${l.name} ${formatMnt(l.price)}-өөр зарагдлаа. ${formatMnt(income)} удахгүй дансанд орно.');
+    _msg(
+      'Бараа зарагдлаа',
+      '${l.name} ${formatMnt(l.price)}-өөр зарагдлаа. ${formatMnt(income)} удахгүй дансанд орно.',
+    );
     notifyListeners();
     Timer(const Duration(seconds: 5), () {
       pending -= income;
@@ -747,7 +774,10 @@ class AppState extends ChangeNotifier {
     final p = instantPrice(it);
     wallet += p;
     _txn('Шууд борлуулалт: ${it.name}', p);
-    trades.insert(0, TradeRec(TradeKind.sell, it.name, p, TradeStatus.done, DateTime.now()));
+    trades.insert(
+      0,
+      TradeRec(TradeKind.sell, it.name, p, TradeStatus.done, DateTime.now()),
+    );
     _msg('Шууд зарагдлаа', '${it.name} ${formatMnt(p)}-өөр зарагдлаа.');
     notifyListeners();
   }
@@ -764,7 +794,10 @@ class AppState extends ChangeNotifier {
     wallet -= total;
     frozen += total;
     _txn('Захиалгын барьцаа: ${name.trim()}', -total);
-    orders.insert(0, BuyOrder(_nextId(), name.trim(), price, qty, DateTime.now()));
+    orders.insert(
+      0,
+      BuyOrder(_nextId(), name.trim(), price, qty, DateTime.now()),
+    );
     _matchOrders();
     notifyListeners();
     return null;
@@ -799,8 +832,20 @@ class AppState extends ChangeNotifier {
           _txn('Захиалгын зөрүү буцаалт', refund);
         }
         inventory.insert(0, m.copyWith(price: 0, seller: username));
-        trades.insert(0, TradeRec(TradeKind.buy, m.name, m.price, TradeStatus.done, DateTime.now()));
-        _msg('Захиалга биелэв', '${m.name} ${formatMnt(m.price)}-өөр автоматаар авагдлаа.');
+        trades.insert(
+          0,
+          TradeRec(
+            TradeKind.buy,
+            m.name,
+            m.price,
+            TradeStatus.done,
+            DateTime.now(),
+          ),
+        );
+        _msg(
+          'Захиалга биелэв',
+          '${m.name} ${formatMnt(m.price)}-өөр автоматаар авагдлаа.',
+        );
       }
     }
   }
@@ -825,9 +870,7 @@ mixin AppAware<T extends StatefulWidget> on State<T> {
   }
 }
 
-// ============================================================
 // Нийтлэг widget-үүд
-// ============================================================
 
 class KazekiLogo extends StatelessWidget {
   final double size;
@@ -879,28 +922,49 @@ class KazekiLogo extends StatelessWidget {
 
 class _LogoPainter extends CustomPainter {
   @override
-  void paint(Canvas canvas, Size s) {
-    final p1 = Paint()..color = KColors.green;
-    final p2 = Paint()..color = const Color(0xFF2E7D22);
-    final left = Path()
-      ..moveTo(s.width * 0.05, s.height * 0.45)
-      ..lineTo(s.width * 0.45, s.height * 0.38)
-      ..lineTo(s.width * 0.35, s.height * 0.95)
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final bgPaint = Paint()..color = KColors.panel;
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 0, w, h),
+      Radius.circular(w * 0.22),
+    );
+    canvas.drawRRect(rrect, bgPaint);
+
+    final kPaint = Paint()..color = KColors.green;
+    final kPath = Path()
+      ..moveTo(w * 0.28, h * 0.25)
+      ..lineTo(w * 0.41, h * 0.25)
+      ..lineTo(w * 0.41, h * 0.46)
+      ..lineTo(w * 0.62, h * 0.25)
+      ..lineTo(w * 0.78, h * 0.25)
+      ..lineTo(w * 0.54, h * 0.49)
+      ..lineTo(w * 0.79, h * 0.75)
+      ..lineTo(w * 0.62, h * 0.75)
+      ..lineTo(w * 0.43, h * 0.54)
+      ..lineTo(w * 0.41, h * 0.56)
+      ..lineTo(w * 0.41, h * 0.75)
+      ..lineTo(w * 0.28, h * 0.75)
       ..close();
-    final right = Path()
-      ..moveTo(s.width * 0.55, s.height * 0.05)
-      ..lineTo(s.width * 0.95, s.height * 0.62)
-      ..lineTo(s.width * 0.42, s.height * 0.62)
+    canvas.drawPath(kPath, kPaint);
+
+    final accentPaint = Paint()..color = KColors.gold;
+    final accentPath = Path()
+      ..moveTo(w * 0.60, h * 0.50)
+      ..lineTo(w * 0.76, h * 0.34)
+      ..lineTo(w * 0.76, h * 0.46)
+      ..lineTo(w * 0.66, h * 0.56)
       ..close();
-    canvas.drawPath(left, p2);
-    canvas.drawPath(right, p1);
+    canvas.drawPath(accentPath, accentPaint);
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Элэгдлийн (float) өнгөт шугам
+///float
 class WearBar extends StatelessWidget {
   final double value;
   final double height;
@@ -1053,7 +1117,9 @@ class KTopBar extends StatelessWidget implements PreferredSizeWidget {
                         tabs[i],
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+                          fontWeight: active
+                              ? FontWeight.w700
+                              : FontWeight.w400,
                           color: active ? Colors.white : KColors.textGrey,
                         ),
                       ),
@@ -1102,7 +1168,11 @@ class GameSelector extends StatelessWidget {
 class EmptyState extends StatelessWidget {
   final String text;
   final IconData icon;
-  const EmptyState({super.key, this.text = 'Мэдээлэл алга', this.icon = Icons.inbox});
+  const EmptyState({
+    super.key,
+    this.text = 'Мэдээлэл алга',
+    this.icon = Icons.inbox,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1139,22 +1209,21 @@ Widget kInput(
   String hint, {
   bool number = false,
   ValueChanged<String>? onChanged,
-}) =>
-    TextField(
-      controller: c,
-      onChanged: onChanged,
-      keyboardType: number ? TextInputType.number : TextInputType.text,
-      inputFormatters: number ? [FilteringTextInputFormatter.digitsOnly] : null,
-      decoration: InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: KColors.field,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-      ),
-    );
+}) => TextField(
+  controller: c,
+  onChanged: onChanged,
+  keyboardType: number ? TextInputType.number : TextInputType.text,
+  inputFormatters: number ? [FilteringTextInputFormatter.digitsOnly] : null,
+  decoration: InputDecoration(
+    hintText: hint,
+    filled: true,
+    fillColor: KColors.field,
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
+    ),
+  ),
+);
 
 class ItemCard extends StatelessWidget {
   final Item item;
@@ -1207,7 +1276,11 @@ class ItemCard extends StatelessWidget {
                           .map(
                             (_) => const Padding(
                               padding: EdgeInsets.only(right: 6),
-                              child: Icon(Icons.shield, size: 18, color: KColors.gold),
+                              child: Icon(
+                                Icons.shield,
+                                size: 18,
+                                color: KColors.gold,
+                              ),
                             ),
                           )
                           .toList(),
@@ -1219,7 +1292,10 @@ class ItemCard extends StatelessWidget {
                     item.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
                   ),
                   if (badge != null)
                     Padding(
@@ -1228,7 +1304,10 @@ class ItemCard extends StatelessWidget {
                         badge!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: KColors.orange, fontSize: 12),
+                        style: const TextStyle(
+                          color: KColors.orange,
+                          fontSize: 12,
+                        ),
                       ),
                     ),
                   if (showPrice) ...[
@@ -1253,7 +1332,10 @@ class ItemCard extends StatelessWidget {
                         if (app.showUsd && item.steamPrice > 0)
                           Text(
                             '\$${item.steamPrice.toStringAsFixed(2)}',
-                            style: const TextStyle(color: KColors.textGrey, fontSize: 12),
+                            style: const TextStyle(
+                              color: KColors.textGrey,
+                              fontSize: 12,
+                            ),
                           ),
                       ],
                     ),
@@ -1269,19 +1351,28 @@ class ItemCard extends StatelessWidget {
                 children: [
                   if (item.wear != Wear.none)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: KColors.bgDark,
                         border: Border(
                           left: BorderSide(color: item.rarityColor, width: 4),
                         ),
                       ),
-                      child: Text(item.wear.short, style: const TextStyle(fontSize: 13)),
+                      child: Text(
+                        item.wear.short,
+                        style: const TextStyle(fontSize: 13),
+                      ),
                     ),
                   if (item.statTrak)
                     Container(
                       margin: const EdgeInsets.only(left: 6),
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
                       color: KColors.bgDark,
                       child: const Row(
                         children: [
@@ -1372,7 +1463,10 @@ class TradeTile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(formatMnt(t.price), style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(
+              formatMnt(t.price),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 4),
             StatusChip(t.status.label, t.status.color),
           ],
@@ -1428,16 +1522,19 @@ List<double> priceHistory(Item item) {
   return List.generate(14, (i) {
     final t = i / 13;
     final base = start + (item.price - start) * t;
-    final noise = (i == 0 || i == 13) ? 0.0 : (r.nextDouble() - 0.5) * item.price * 0.06;
+    final noise = (i == 0 || i == 13)
+        ? 0.0
+        : (r.nextDouble() - 0.5) * item.price * 0.06;
     return base + noise;
   });
 }
 
-// ============================================================
 // Нийтлэг цонхнууд (данс, захиалга)
-// ============================================================
 
-Future<void> showMoneyDialog(BuildContext context, {required bool deposit}) async {
+Future<void> showMoneyDialog(
+  BuildContext context, {
+  required bool deposit,
+}) async {
   final c = TextEditingController();
   final amount = await showDialog<int>(
     context: context,
@@ -1460,7 +1557,10 @@ Future<void> showMoneyDialog(BuildContext context, {required bool deposit}) asyn
             autofocus: true,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: const InputDecoration(labelText: 'Дүн', suffixText: '₮'),
+            decoration: const InputDecoration(
+              labelText: 'Дүн',
+              suffixText: '₮',
+            ),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -1479,12 +1579,17 @@ Future<void> showMoneyDialog(BuildContext context, {required bool deposit}) asyn
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Болих')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Болих'),
+        ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: KColors.green),
           onPressed: () => Navigator.pop(ctx, int.tryParse(c.text)),
-          child: Text(deposit ? 'Цэнэглэх' : 'Татах',
-              style: const TextStyle(color: Colors.white)),
+          child: Text(
+            deposit ? 'Цэнэглэх' : 'Татах',
+            style: const TextStyle(color: Colors.white),
+          ),
         ),
       ],
     ),
@@ -1497,11 +1602,20 @@ Future<void> showMoneyDialog(BuildContext context, {required bool deposit}) asyn
     err = app.withdraw(amount);
   }
   if (!context.mounted) return;
-  toast(context,
-      err ?? (deposit ? '${formatMnt(amount)} цэнэглэгдлээ' : '${formatMnt(amount)} татагдлаа'));
+  toast(
+    context,
+    err ??
+        (deposit
+            ? '${formatMnt(amount)} цэнэглэгдлээ'
+            : '${formatMnt(amount)} татагдлаа'),
+  );
 }
 
-Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}) async {
+Future<void> showOrderSheet(
+  BuildContext context, {
+  String name = '',
+  int? price,
+}) async {
   final nameC = TextEditingController(text: name);
   final priceC = TextEditingController(text: price?.toString() ?? '');
   final qtyC = TextEditingController(text: '1');
@@ -1516,9 +1630,15 @@ Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}
     ),
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSt) {
-        final total = (int.tryParse(priceC.text) ?? 0) * (int.tryParse(qtyC.text) ?? 0);
+        final total =
+            (int.tryParse(priceC.text) ?? 0) * (int.tryParse(qtyC.text) ?? 0);
         return Padding(
-          padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(ctx).viewInsets.bottom + 24),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            20,
+            20,
+            MediaQuery.of(ctx).viewInsets.bottom + 24,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1537,9 +1657,19 @@ Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}
               const SizedBox(height: 16),
               kInput(nameC, 'Барааны нэр (жишээ: AWP)'),
               const SizedBox(height: 12),
-              kInput(priceC, 'Нэгж үнэ ₮', number: true, onChanged: (_) => setSt(() {})),
+              kInput(
+                priceC,
+                'Нэгж үнэ ₮',
+                number: true,
+                onChanged: (_) => setSt(() {}),
+              ),
               const SizedBox(height: 12),
-              kInput(qtyC, 'Тоо ширхэг', number: true, onChanged: (_) => setSt(() {})),
+              kInput(
+                qtyC,
+                'Тоо ширхэг',
+                number: true,
+                onChanged: (_) => setSt(() {}),
+              ),
               const SizedBox(height: 12),
               Text(
                 'Нийт барьцаа: ${formatMnt(total)}  ·  Үлдэгдэл: ${formatMnt(app.wallet)}',
@@ -1548,7 +1678,10 @@ Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}
               if (error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(error!, style: const TextStyle(color: KColors.red)),
+                  child: Text(
+                    error!,
+                    style: const TextStyle(color: KColors.red),
+                  ),
                 ),
               const SizedBox(height: 16),
               FilledButton(
@@ -1570,7 +1703,10 @@ Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}
                   backgroundColor: KColors.green,
                   minimumSize: const Size.fromHeight(52),
                 ),
-                child: const Text('Захиалах', style: TextStyle(color: Colors.white, fontSize: 17)),
+                child: const Text(
+                  'Захиалах',
+                  style: TextStyle(color: Colors.white, fontSize: 17),
+                ),
               ),
             ],
           ),
@@ -1581,9 +1717,7 @@ Future<void> showOrderSheet(BuildContext context, {String name = '', int? price}
   if (ok == true && context.mounted) toast(context, 'Захиалга үүслээ');
 }
 
-// ============================================================
 // Нэвтрэх дэлгэц
-// ============================================================
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -1636,18 +1770,27 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: FilledButton.styleFrom(
                       backgroundColor: KColors.green,
                       minimumSize: const Size.fromHeight(54),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                     icon: _loading
                         ? const SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
                           )
                         : const Icon(Icons.login, color: Colors.white),
                     label: const Text(
                       'Steam-ээр нэвтрэх',
-                      style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -1666,9 +1809,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// ============================================================
 // Доод навигаци
-// ============================================================
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -1729,21 +1870,30 @@ class _MainShellState extends State<MainShell> with AppAware<MainShell> {
                                 right: -8,
                                 top: -4,
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 1,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: KColors.red,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
                                     '$count',
-                                    style: const TextStyle(fontSize: 10, color: Colors.white),
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                               ),
                           ],
                         ),
                         const SizedBox(height: 4),
-                        Text(_items[i].$2, style: TextStyle(color: color, fontSize: 12)),
+                        Text(
+                          _items[i].$2,
+                          style: TextStyle(color: color, fontSize: 12),
+                        ),
                       ],
                     ),
                   ),
@@ -1757,9 +1907,7 @@ class _MainShellState extends State<MainShell> with AppAware<MainShell> {
   }
 }
 
-// ============================================================
 // Нүүр: зах зээл
-// ============================================================
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -1819,7 +1967,10 @@ class _HomeScreenState extends State<HomeScreen> with AppAware<HomeScreen> {
         actions: [
           const GameSelector(),
           IconButton(
-            icon: Icon(Icons.tune, color: _filter.isActive ? KColors.greenText : Colors.white),
+            icon: Icon(
+              Icons.tune,
+              color: _filter.isActive ? KColors.greenText : Colors.white,
+            ),
             onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
           ),
         ],
@@ -1836,11 +1987,18 @@ class _HomeScreenState extends State<HomeScreen> with AppAware<HomeScreen> {
               padding: const EdgeInsets.only(left: 16, right: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.filter_alt, size: 18, color: KColors.greenText),
+                  const Icon(
+                    Icons.filter_alt,
+                    size: 18,
+                    color: KColors.greenText,
+                  ),
                   const SizedBox(width: 8),
-                  Expanded(child: Text('Шүүлтүүр идэвхтэй · ${items.length} бараа')),
+                  Expanded(
+                    child: Text('Шүүлтүүр идэвхтэй · ${items.length} бараа'),
+                  ),
                   TextButton(
-                    onPressed: () => setState(() => _filter = const FilterState()),
+                    onPressed: () =>
+                        setState(() => _filter = const FilterState()),
                     child: const Text('Цэвэрлэх'),
                   ),
                 ],
@@ -1854,14 +2012,19 @@ class _HomeScreenState extends State<HomeScreen> with AppAware<HomeScreen> {
                   ? ListView(
                       children: const [
                         SizedBox(height: 120),
-                        EmptyState(text: 'Тохирох бараа олдсонгүй', icon: Icons.search_off),
+                        EmptyState(
+                          text: 'Тохирох бараа олдсонгүй',
+                          icon: Icons.search_off,
+                        ),
                       ],
                     )
                   : ItemGrid(
                       items: items,
                       onTap: (it) => Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => ItemDetailScreen(item: it)),
+                        MaterialPageRoute(
+                          builder: (_) => ItemDetailScreen(item: it),
+                        ),
                       ),
                     ),
             ),
@@ -1923,7 +2086,15 @@ class FilterDrawer extends StatefulWidget {
 }
 
 class _FilterDrawerState extends State<FilterDrawer> {
-  static const _sections = ['Хайх', 'Төрөл', 'Үнэ', 'Эрэмбэ', 'Элэгдэл', 'Зэрэглэл', 'Нэмэлт'];
+  static const _sections = [
+    'Хайх',
+    'Төрөл',
+    'Үнэ',
+    'Эрэмбэ',
+    'Элэгдэл',
+    'Зэрэглэл',
+    'Нэмэлт',
+  ];
 
   int _section = 0;
   late final TextEditingController _search;
@@ -2019,7 +2190,10 @@ class _FilterDrawerState extends State<FilterDrawer> {
                           const SizedBox(height: 40),
                           Text(
                             _sections[_section],
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                           const SizedBox(height: 16),
                           Expanded(child: _content()),
@@ -2043,7 +2217,9 @@ class _FilterDrawerState extends State<FilterDrawer> {
                             decoration: BoxDecoration(
                               border: Border(
                                 bottom: BorderSide(
-                                  color: active ? KColors.green : KColors.divider,
+                                  color: active
+                                      ? KColors.green
+                                      : KColors.divider,
                                   width: active ? 3 : 1,
                                 ),
                               ),
@@ -2053,7 +2229,9 @@ class _FilterDrawerState extends State<FilterDrawer> {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
-                                color: active ? KColors.greenText : Colors.white,
+                                color: active
+                                    ? KColors.greenText
+                                    : Colors.white,
                               ),
                             ),
                           ),
@@ -2075,11 +2253,17 @@ class _FilterDrawerState extends State<FilterDrawer> {
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: KColors.green),
                         minimumSize: const Size.fromHeight(54),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                       child: const Text(
                         'Цэвэрлэх',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 17),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
+                        ),
                       ),
                     ),
                   ),
@@ -2090,11 +2274,17 @@ class _FilterDrawerState extends State<FilterDrawer> {
                       style: FilledButton.styleFrom(
                         backgroundColor: KColors.green,
                         minimumSize: const Size.fromHeight(54),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                       child: const Text(
                         'Хэрэглэх',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
                       ),
                     ),
                   ),
@@ -2107,16 +2297,20 @@ class _FilterDrawerState extends State<FilterDrawer> {
     );
   }
 
-  Widget _check(String label, bool value, ValueChanged<bool> onChanged, {Widget? leading}) =>
-      CheckboxListTile(
-        contentPadding: EdgeInsets.zero,
-        activeColor: KColors.green,
-        controlAffinity: ListTileControlAffinity.leading,
-        secondary: leading,
-        title: Text(label),
-        value: value,
-        onChanged: (v) => setState(() => onChanged(v ?? false)),
-      );
+  Widget _check(
+    String label,
+    bool value,
+    ValueChanged<bool> onChanged, {
+    Widget? leading,
+  }) => CheckboxListTile(
+    contentPadding: EdgeInsets.zero,
+    activeColor: KColors.green,
+    controlAffinity: ListTileControlAffinity.leading,
+    secondary: leading,
+    title: Text(label),
+    value: value,
+    onChanged: (v) => setState(() => onChanged(v ?? false)),
+  );
 
   Widget _content() {
     switch (_sections[_section]) {
@@ -2149,7 +2343,9 @@ class _FilterDrawerState extends State<FilterDrawer> {
                       height: 52,
                       decoration: const BoxDecoration(
                         color: KColors.green,
-                        borderRadius: BorderRadius.horizontal(right: Radius.circular(16)),
+                        borderRadius: BorderRadius.horizontal(
+                          right: Radius.circular(16),
+                        ),
                       ),
                       child: const Icon(Icons.search, color: Colors.white),
                     ),
@@ -2161,7 +2357,10 @@ class _FilterDrawerState extends State<FilterDrawer> {
             FilledButton(
               onPressed: () => setState(_search.clear),
               style: FilledButton.styleFrom(backgroundColor: KColors.green),
-              child: const Text('Арилгах', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Арилгах',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         );
@@ -2229,18 +2428,16 @@ class _FilterDrawerState extends State<FilterDrawer> {
   }
 
   Widget _radio(String label, SortType value) => RadioListTile<SortType>(
-        contentPadding: EdgeInsets.zero,
-        activeColor: KColors.green,
-        title: Text(label),
-        value: value,
-        groupValue: _sort,
-        onChanged: (v) => setState(() => _sort = v ?? SortType.none),
-      );
+    contentPadding: EdgeInsets.zero,
+    activeColor: KColors.green,
+    title: Text(label),
+    value: value,
+    groupValue: _sort,
+    onChanged: (v) => setState(() => _sort = v ?? SortType.none),
+  );
 }
 
-// ============================================================
-// Барааны дэлгэрэнгүй
-// ============================================================
+//дэлгэрэнгүй
 
 class ItemDetailScreen extends StatefulWidget {
   final Item item;
@@ -2250,7 +2447,8 @@ class ItemDetailScreen extends StatefulWidget {
   State<ItemDetailScreen> createState() => _ItemDetailScreenState();
 }
 
-class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemDetailScreen> {
+class _ItemDetailScreenState extends State<ItemDetailScreen>
+    with AppAware<ItemDetailScreen> {
   late final List<double> _hist = priceHistory(widget.item);
 
   Item get item => widget.item;
@@ -2268,7 +2466,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
             '${item.name}\nҮнэ: ${formatMnt(item.price)}\nҮлдэгдэл: ${formatMnt(app.wallet)}',
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Болих')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Болих'),
+            ),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: KColors.green),
               onPressed: () => Navigator.pop(ctx, true),
@@ -2298,7 +2499,9 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
     }
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Амжилттай! Бараа агуулахад орлоо.')));
+      ..showSnackBar(
+        const SnackBar(content: Text('Амжилттай! Бараа агуулахад орлоо.')),
+      );
     nav.pop();
   }
 
@@ -2315,18 +2518,27 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Зарах үнэ: ${formatMnt(item.price)}', style: const TextStyle(color: KColors.textGrey)),
+            Text(
+              'Зарах үнэ: ${formatMnt(item.price)}',
+              style: const TextStyle(color: KColors.textGrey),
+            ),
             const SizedBox(height: 12),
             TextField(
               controller: c,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(labelText: 'Таны санал', suffixText: '₮'),
+              decoration: const InputDecoration(
+                labelText: 'Таны санал',
+                suffixText: '₮',
+              ),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Болих')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Болих'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: KColors.green),
             onPressed: () => Navigator.pop(ctx, int.tryParse(c.text)),
@@ -2347,7 +2559,9 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
   Widget build(BuildContext context) {
     final available = app.market.contains(item);
     final saved = app.saved.contains(item.id);
-    final trendColor = item.changePercent <= 0 ? KColors.greenText : KColors.red;
+    final trendColor = item.changePercent <= 0
+        ? KColors.greenText
+        : KColors.red;
 
     return Scaffold(
       appBar: AppBar(
@@ -2357,8 +2571,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
         actions: [
           IconButton(
             tooltip: saved ? 'Хадгалснаас хасах' : 'Хадгалах',
-            icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border,
-                color: saved ? KColors.greenText : Colors.white),
+            icon: Icon(
+              saved ? Icons.bookmark : Icons.bookmark_border,
+              color: saved ? KColors.greenText : Colors.white,
+            ),
             onPressed: () {
               app.toggleSaved(item.id);
               toast(context, saved ? 'Хадгалснаас хасагдлаа' : 'Хадгалагдлаа');
@@ -2377,7 +2593,11 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                 child: Stack(
                   children: [
                     Center(
-                      child: Icon(item.icon, size: 170, color: Colors.white.withOpacity(0.9)),
+                      child: Icon(
+                        item.icon,
+                        size: 170,
+                        color: Colors.white.withOpacity(0.9),
+                      ),
                     ),
                     Positioned(
                       left: 12,
@@ -2387,7 +2607,11 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                             .map(
                               (_) => const Padding(
                                 padding: EdgeInsets.only(right: 12),
-                                child: Icon(Icons.shield, size: 36, color: KColors.gold),
+                                child: Icon(
+                                  Icons.shield,
+                                  size: 36,
+                                  color: KColors.gold,
+                                ),
                               ),
                             )
                             .toList(),
@@ -2400,8 +2624,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                 Container(
                   color: KColors.red.withOpacity(0.15),
                   padding: const EdgeInsets.all(12),
-                  child: const Text('Энэ бараа зарагдсан байна',
-                      style: TextStyle(color: KColors.red)),
+                  child: const Text(
+                    'Энэ бараа зарагдсан байна',
+                    style: TextStyle(color: KColors.red),
+                  ),
                 ),
               Padding(
                 padding: const EdgeInsets.all(12),
@@ -2412,14 +2638,22 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(item.name,
-                              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                          Text(
+                            item.name,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             item.subtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: KColors.textGrey, fontSize: 16),
+                            style: const TextStyle(
+                              color: KColors.textGrey,
+                              fontSize: 16,
+                            ),
                           ),
                         ],
                       ),
@@ -2436,7 +2670,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                           ),
                         ),
                         if (item.changePercent != 0)
-                          ChangeBadge(percent: item.changePercent, fontSize: 16),
+                          ChangeBadge(
+                            percent: item.changePercent,
+                            fontSize: 16,
+                          ),
                       ],
                     ),
                   ],
@@ -2445,16 +2682,23 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
               _row('Төрөл:', item.type.label),
               _row('Зэрэглэл:', item.rarity.label, dotColor: item.rarityColor),
               if (app.showUsd && item.steamPrice > 0)
-                _row('Steam үнэ:',
-                    '\$${item.steamPrice.toStringAsFixed(2)} ≈ ${formatMnt(item.refPrice)}'),
+                _row(
+                  'Steam үнэ:',
+                  '\$${item.steamPrice.toStringAsFixed(2)} ≈ ${formatMnt(item.refPrice)}',
+                ),
               if (item.floatValue != null)
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Элэгдэл (float): ${item.floatValue}',
-                          style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
+                      Text(
+                        'Элэгдэл (float): ${item.floatValue}',
+                        style: const TextStyle(
+                          color: KColors.textGrey,
+                          fontSize: 16,
+                        ),
+                      ),
                       const SizedBox(height: 4),
                       WearBar(value: item.floatValue!, height: 10),
                     ],
@@ -2472,8 +2716,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                   children: [
                     Row(
                       children: [
-                        const Text('Үнийн түүх (14 хоног)',
-                            style: TextStyle(fontWeight: FontWeight.w600)),
+                        const Text(
+                          'Үнийн түүх (14 хоног)',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
                         const Spacer(),
                         Text(
                           '${formatMnt(_hist.first)} → ${formatMnt(_hist.last)}',
@@ -2485,7 +2731,9 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                     SizedBox(
                       height: 80,
                       width: double.infinity,
-                      child: CustomPaint(painter: _SparkPainter(_hist, trendColor)),
+                      child: CustomPaint(
+                        painter: _SparkPainter(_hist, trendColor),
+                      ),
                     ),
                   ],
                 ),
@@ -2519,9 +2767,15 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                 ),
                 ...item.stickers.map(
                   (s) => ListTile(
-                    leading: const Icon(Icons.shield, color: KColors.gold, size: 30),
+                    leading: const Icon(
+                      Icons.shield,
+                      color: KColors.gold,
+                      size: 30,
+                    ),
                     title: Text(s, style: const TextStyle(fontSize: 15)),
-                    shape: const Border(bottom: BorderSide(color: KColors.divider)),
+                    shape: const Border(
+                      bottom: BorderSide(color: KColors.divider),
+                    ),
                   ),
                 ),
               ],
@@ -2539,7 +2793,10 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: KColors.green, width: 1.5),
                   boxShadow: [
-                    BoxShadow(color: KColors.green.withOpacity(0.25), blurRadius: 20),
+                    BoxShadow(
+                      color: KColors.green.withOpacity(0.25),
+                      blurRadius: 20,
+                    ),
                   ],
                 ),
                 child: Column(
@@ -2574,11 +2831,17 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                             children: [
                               Text(
                                 formatMnt(item.price),
-                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                               Text(
                                 'Үлдэгдэл: ${formatMnt(app.wallet)}',
-                                style: const TextStyle(color: KColors.textGrey, fontSize: 12),
+                                style: const TextStyle(
+                                  color: KColors.textGrey,
+                                  fontSize: 12,
+                                ),
                               ),
                             ],
                           ),
@@ -2589,11 +2852,17 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
                             style: FilledButton.styleFrom(
                               backgroundColor: KColors.green,
                               minimumSize: const Size.fromHeight(52),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                             child: const Text(
                               'Авах',
-                              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),
@@ -2610,58 +2879,73 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> with AppAware<ItemD
   }
 
   Widget _darkBtn(String label, VoidCallback? onTap) => TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          backgroundColor: KColors.panel,
-          minimumSize: const Size.fromHeight(46),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-        child: Text(
+    onPressed: onTap,
+    style: TextButton.styleFrom(
+      backgroundColor: KColors.panel,
+      minimumSize: const Size.fromHeight(46),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    child: Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: onTap == null ? KColors.textGrey : Colors.white,
+        fontSize: 15,
+      ),
+    ),
+  );
+
+  Widget _stat(String label, String value) => Expanded(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: onTap == null ? KColors.textGrey : Colors.white, fontSize: 15),
+          style: const TextStyle(color: KColors.textGrey, fontSize: 12),
         ),
-      );
-
-  Widget _stat(String label, String value) => Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: KColors.textGrey, fontSize: 12)),
-            const SizedBox(height: 4),
-            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15)),
-          ],
+        const SizedBox(height: 4),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 15),
         ),
-      );
+      ],
+    ),
+  );
 
   Widget _row(String label, String value, {Color? dotColor}) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: KColors.divider)),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    decoration: const BoxDecoration(
+      border: Border(bottom: BorderSide(color: KColors.divider)),
+    ),
+    child: Row(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(color: KColors.textGrey, fontSize: 16),
         ),
-        child: Row(
-          children: [
-            Text(label, style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(value, textAlign: TextAlign.right, style: const TextStyle(fontSize: 16)),
-            ),
-            if (dotColor != null) ...[
-              const SizedBox(width: 10),
-              CircleAvatar(radius: 10, backgroundColor: dotColor),
-            ],
-          ],
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontSize: 16),
+          ),
         ),
-      );
+        if (dotColor != null) ...[
+          const SizedBox(width: 10),
+          CircleAvatar(radius: 10, backgroundColor: dotColor),
+        ],
+      ],
+    ),
+  );
 }
 
-// ============================================================
 // Агуулах
-// ============================================================
 
 class InventoryScreen extends StatefulWidget {
   const InventoryScreen({super.key});
@@ -2670,7 +2954,8 @@ class InventoryScreen extends StatefulWidget {
   State<InventoryScreen> createState() => _InventoryScreenState();
 }
 
-class _InventoryScreenState extends State<InventoryScreen> with AppAware<InventoryScreen> {
+class _InventoryScreenState extends State<InventoryScreen>
+    with AppAware<InventoryScreen> {
   int _tab = 0;
   bool _loading = false;
 
@@ -2694,7 +2979,10 @@ class _InventoryScreenState extends State<InventoryScreen> with AppAware<Invento
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: KTopBar(
-        tabs: ['Агуулах (${app.inventory.length})', 'Зарж буй (${app.listings.length})'],
+        tabs: [
+          'Агуулах (${app.inventory.length})',
+          'Зарж буй (${app.listings.length})',
+        ],
         selected: _tab,
         onTap: (i) => setState(() => _tab = i),
         actions: const [GameSelector(), SizedBox(width: 8)],
@@ -2729,19 +3017,25 @@ class _InventoryScreenState extends State<InventoryScreen> with AppAware<Invento
                 ),
               ),
               const Spacer(),
-              Text('Нийт: ${items.length}',
-                  style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
+              Text(
+                'Нийт: ${items.length}',
+                style: const TextStyle(color: KColors.textGrey, fontSize: 16),
+              ),
             ],
           ),
         ),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
-          child: Text('Зарах барааныхаа дээр дарна уу',
-              style: TextStyle(color: KColors.textGrey, fontSize: 13)),
+          child: Text(
+            'Зарах барааныхаа дээр дарна уу',
+            style: TextStyle(color: KColors.textGrey, fontSize: 13),
+          ),
         ),
         Expanded(
           child: items.isEmpty
-              ? const EmptyState(text: 'Агуулах хоосон байна.\nЗах зээлээс бараа аваарай.')
+              ? const EmptyState(
+                  text: 'Агуулах хоосон байна.\nЗах зээлээс бараа аваарай.',
+                )
               : ItemGrid(
                   items: items,
                   showPrice: false,
@@ -2756,7 +3050,10 @@ class _InventoryScreenState extends State<InventoryScreen> with AppAware<Invento
   Widget _sellView() {
     final items = app.listings;
     if (items.isEmpty) {
-      return const EmptyState(text: 'Зарж буй бараа алга', icon: Icons.sell_outlined);
+      return const EmptyState(
+        text: 'Зарж буй бараа алга',
+        icon: Icons.sell_outlined,
+      );
     }
     return ItemGrid(
       items: items,
@@ -2778,12 +3075,16 @@ class _InventoryScreenState extends State<InventoryScreen> with AppAware<Invento
             ListTile(
               leading: Icon(item.icon, color: item.rarityColor),
               title: Text(item.name),
-              subtitle: Text('Үнэ: ${formatMnt(item.price)} · Таны орлого: ${formatMnt(income)}'),
+              subtitle: Text(
+                'Үнэ: ${formatMnt(item.price)} · Таны орлого: ${formatMnt(income)}',
+              ),
             ),
             if (item.refPrice > 0 && item.price > item.refPrice * 1.3)
               const ListTile(
                 leading: Icon(Icons.warning_amber, color: KColors.orange),
-                title: Text('Үнэ жишгээс хэт өндөр тул зарагдахгүй байж магадгүй'),
+                title: Text(
+                  'Үнэ жишгээс хэт өндөр тул зарагдахгүй байж магадгүй',
+                ),
               ),
             ListTile(
               leading: const Icon(Icons.close, color: KColors.red),
@@ -2801,9 +3102,7 @@ class _InventoryScreenState extends State<InventoryScreen> with AppAware<Invento
   }
 }
 
-// ============================================================
 // Зарах дэлгэц
-// ============================================================
 
 class SellScreen extends StatefulWidget {
   final Item item;
@@ -2874,29 +3173,50 @@ class _SellScreenState extends State<SellScreen> {
           Container(
             height: 240,
             color: const Color(0xFF12141B),
-            child: Center(child: Icon(item.icon, size: 150, color: Colors.white70)),
+            child: Center(
+              child: Icon(item.icon, size: 150, color: Colors.white70),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                Text(item.subtitle, style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
+                Text(
+                  item.name,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  item.subtitle,
+                  style: const TextStyle(color: KColors.textGrey, fontSize: 16),
+                ),
               ],
             ),
           ),
           _row('Зэрэглэл:', item.rarity.label, item.rarityColor),
-          _row('Жишиг үнэ:', item.refPrice > 0 ? formatMnt(item.refPrice) : '--', null),
-          if (item.paintSeed != null) _row('Хээний дугаар:', '${item.paintSeed}', null),
+          _row(
+            'Жишиг үнэ:',
+            item.refPrice > 0 ? formatMnt(item.refPrice) : '--',
+            null,
+          ),
+          if (item.paintSeed != null)
+            _row('Хээний дугаар:', '${item.paintSeed}', null),
           if (item.floatValue != null)
             Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Элэгдэл (float): ${item.floatValue}',
-                      style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
+                  Text(
+                    'Элэгдэл (float): ${item.floatValue}',
+                    style: const TextStyle(
+                      color: KColors.textGrey,
+                      fontSize: 16,
+                    ),
+                  ),
                   WearBar(value: item.floatValue!, height: 10),
                 ],
               ),
@@ -2920,7 +3240,10 @@ class _SellScreenState extends State<SellScreen> {
                   ),
                 ),
                 const Center(
-                  child: Text('Зарах цэс', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  child: Text(
+                    'Зарах цэс',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 _field(_buyer, 'Худалдан авагч төлөх...', _onBuyerChanged),
@@ -2931,11 +3254,17 @@ class _SellScreenState extends State<SellScreen> {
                       Expanded(
                         child: Text(
                           'Хамгийн бага үнэ ${formatMnt(minPrice)} · Шимтгэл ${(feeRate * 100).round()}%',
-                          style: const TextStyle(color: KColors.textGrey, fontSize: 14),
+                          style: const TextStyle(
+                            color: KColors.textGrey,
+                            fontSize: 14,
+                          ),
                         ),
                       ),
                       if (item.refPrice > 0)
-                        TextButton(onPressed: _useRef, child: const Text('Жишиг үнээр')),
+                        TextButton(
+                          onPressed: _useRef,
+                          child: const Text('Жишиг үнээр'),
+                        ),
                     ],
                   ),
                 ),
@@ -2958,7 +3287,10 @@ class _SellScreenState extends State<SellScreen> {
                       onChanged: (v) => setState(() => _bargain = v ?? false),
                     ),
                     const Expanded(
-                      child: Text('Үнэ тохирохыг зөвшөөрөх', style: TextStyle(fontSize: 17)),
+                      child: Text(
+                        'Үнэ тохирохыг зөвшөөрөх',
+                        style: TextStyle(fontSize: 17),
+                      ),
                     ),
                   ],
                 ),
@@ -2971,9 +3303,14 @@ class _SellScreenState extends State<SellScreen> {
                         style: TextButton.styleFrom(
                           backgroundColor: KColors.panel,
                           minimumSize: const Size.fromHeight(54),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
-                        child: const Text('Буцах', style: TextStyle(color: Colors.white, fontSize: 18)),
+                        child: const Text(
+                          'Буцах',
+                          style: TextStyle(color: Colors.white, fontSize: 18),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -2983,9 +3320,14 @@ class _SellScreenState extends State<SellScreen> {
                         style: FilledButton.styleFrom(
                           backgroundColor: KColors.green,
                           minimumSize: const Size.fromHeight(54),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
-                        child: const Text('Зарах', style: TextStyle(color: Colors.white, fontSize: 18)),
+                        child: const Text(
+                          'Зарах',
+                          style: TextStyle(color: Colors.white, fontSize: 18),
+                        ),
                       ),
                     ),
                   ],
@@ -2998,47 +3340,54 @@ class _SellScreenState extends State<SellScreen> {
     );
   }
 
-  Widget _field(TextEditingController c, String hint, ValueChanged<String> onChanged) => TextField(
-        controller: c,
-        onChanged: onChanged,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        style: const TextStyle(fontSize: 20),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: KColors.textGrey, fontSize: 18),
-          suffixText: '₮',
-          filled: true,
-          fillColor: KColors.field,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: KColors.divider),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: KColors.green),
-          ),
-        ),
-      );
+  Widget _field(
+    TextEditingController c,
+    String hint,
+    ValueChanged<String> onChanged,
+  ) => TextField(
+    controller: c,
+    onChanged: onChanged,
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    style: const TextStyle(fontSize: 20),
+    decoration: InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: KColors.textGrey, fontSize: 18),
+      suffixText: '₮',
+      filled: true,
+      fillColor: KColors.field,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: KColors.divider),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: KColors.green),
+      ),
+    ),
+  );
 
   Widget _row(String label, String value, Color? dot) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: KColors.divider)),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    decoration: const BoxDecoration(
+      border: Border(bottom: BorderSide(color: KColors.divider)),
+    ),
+    child: Row(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(color: KColors.textGrey, fontSize: 16),
         ),
-        child: Row(
-          children: [
-            Text(label, style: const TextStyle(color: KColors.textGrey, fontSize: 16)),
-            const Spacer(),
-            Text(value, style: const TextStyle(fontSize: 16)),
-            if (dot != null) ...[
-              const SizedBox(width: 10),
-              CircleAvatar(radius: 10, backgroundColor: dot),
-            ],
-          ],
-        ),
-      );
+        const Spacer(),
+        Text(value, style: const TextStyle(fontSize: 16)),
+        if (dot != null) ...[
+          const SizedBox(width: 10),
+          CircleAvatar(radius: 10, backgroundColor: dot),
+        ],
+      ],
+    ),
+  );
 }
 
 // ============================================================
@@ -3076,7 +3425,9 @@ class _TradeScreenState extends State<TradeScreen> with AppAware<TradeScreen> {
         onTap: (i) => setState(() => _tab = i),
         actions: [
           TextButton.icon(
-            onPressed: () => setState(() => _asc = _asc == null ? true : (_asc! ? false : null)),
+            onPressed: () => setState(
+              () => _asc = _asc == null ? true : (_asc! ? false : null),
+            ),
             icon: Text(
               'Үнэ',
               style: TextStyle(
@@ -3097,9 +3448,11 @@ class _TradeScreenState extends State<TradeScreen> with AppAware<TradeScreen> {
       body: list.isEmpty
           ? EmptyState(
               text: switch (_kinds[_tab]) {
-                TradeKind.sell => 'Зарсан бараа алга.\nАгуулахаас бараа зараарай.',
+                TradeKind.sell =>
+                  'Зарсан бараа алга.\nАгуулахаас бараа зараарай.',
                 TradeKind.buy => 'Худалдаж авсан бараа алга.',
-                TradeKind.bargain => 'Тохиролцоо хийгээгүй байна.\nБарааны дэлгэрэнгүйгээс үнэ санал болгоорой.',
+                TradeKind.bargain =>
+                  'Тохиролцоо хийгээгүй байна.\nБарааны дэлгэрэнгүйгээс үнэ санал болгоорой.',
               },
             )
           : ListView(
@@ -3121,7 +3474,8 @@ class BuyOrderScreen extends StatefulWidget {
   State<BuyOrderScreen> createState() => _BuyOrderScreenState();
 }
 
-class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderScreen> {
+class _BuyOrderScreenState extends State<BuyOrderScreen>
+    with AppAware<BuyOrderScreen> {
   int _tab = 0;
 
   Future<void> _cancel(BuyOrder o) async {
@@ -3130,9 +3484,14 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
       builder: (ctx) => AlertDialog(
         backgroundColor: KColors.card,
         title: const Text('Захиалга цуцлах уу?'),
-        content: Text('${o.name}\nБарьцаа ${formatMnt((o.qty - o.filled) * o.price)} дансанд буцаж орно.'),
+        content: Text(
+          '${o.name}\nБарьцаа ${formatMnt((o.qty - o.filled) * o.price)} дансанд буцаж орно.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Үгүй')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Үгүй'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: KColors.red),
             onPressed: () => Navigator.pop(ctx, true),
@@ -3153,7 +3512,10 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
         title: const Text('Шууд зарах уу?'),
         content: Text('${it.name}\n${formatMnt(p)} шууд дансанд орно.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Болих')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Болих'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: KColors.green),
             onPressed: () => Navigator.pop(ctx, true),
@@ -3176,7 +3538,9 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
         selected: _tab,
         onTap: (i) => setState(() => _tab = i),
       ),
-      body: _tab == 1 ? _quickSellView() : (app.orders.isEmpty ? _emptyOrders() : _ordersView()),
+      body: _tab == 1
+          ? _quickSellView()
+          : (app.orders.isEmpty ? _emptyOrders() : _ordersView()),
     );
   }
 
@@ -3184,8 +3548,10 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        Text('Барьцаалагдсан: ${formatMnt(app.frozen)}',
-            style: const TextStyle(color: KColors.textGrey)),
+        Text(
+          'Барьцаалагдсан: ${formatMnt(app.frozen)}',
+          style: const TextStyle(color: KColors.textGrey),
+        ),
         const SizedBox(height: 8),
         ...app.orders.map(
           (o) => Card(
@@ -3196,8 +3562,10 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 4),
-                  Text('Нэгж: ${formatMnt(o.price)} · ${o.filled}/${o.qty} биелсэн',
-                      style: const TextStyle(color: KColors.textGrey)),
+                  Text(
+                    'Нэгж: ${formatMnt(o.price)} · ${o.filled}/${o.qty} биелсэн',
+                    style: const TextStyle(color: KColors.textGrey),
+                  ),
                   const SizedBox(height: 6),
                   LinearProgressIndicator(
                     value: o.filled / o.qty,
@@ -3251,16 +3619,24 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
             color: KColors.card,
             child: ListTile(
               leading: Icon(it.icon, color: it.rarityColor, size: 32),
-              title: Text(it.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text(it.subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: KColors.textGrey)),
+              title: Text(
+                it.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: Text(
+                it.subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: KColors.textGrey),
+              ),
               trailing: FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: KColors.green),
                 onPressed: () => _quickSell(it),
-                child: Text(formatMnt(app.instantPrice(it)),
-                    style: const TextStyle(color: Colors.white)),
+                child: Text(
+                  formatMnt(app.instantPrice(it)),
+                  style: const TextStyle(color: Colors.white),
+                ),
               ),
             ),
           ),
@@ -3270,56 +3646,64 @@ class _BuyOrderScreenState extends State<BuyOrderScreen> with AppAware<BuyOrderS
   }
 
   Widget _emptyOrders() => Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: KColors.greenDark,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Icon(Icons.receipt_long, color: KColors.greenText, size: 38),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'Танд захиалга алга',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Авахыг хүссэн бараагаа үнэтэй нь захиалаарай. Тохирох бараа гарвал автоматаар авна.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: KColors.textGrey, fontSize: 16),
-              ),
-              const SizedBox(height: 24),
-              _placeBtn(),
-            ],
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: KColors.greenDark,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Icon(
+              Icons.receipt_long,
+              color: KColors.greenText,
+              size: 38,
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 24),
+          const Text(
+            'Танд захиалга алга',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Авахыг хүссэн бараагаа үнэтэй нь захиалаарай. Тохирох бараа гарвал автоматаар авна.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: KColors.textGrey, fontSize: 16),
+          ),
+          const SizedBox(height: 24),
+          _placeBtn(),
+        ],
+      ),
+    ),
+  );
 
   Widget _placeBtn() => Center(
-        child: FilledButton.icon(
-          onPressed: () => showOrderSheet(context),
-          style: FilledButton.styleFrom(
-            backgroundColor: KColors.green,
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-            elevation: 8,
-            shadowColor: KColors.green,
-          ),
-          icon: const Icon(Icons.add, color: Colors.white, size: 28),
-          label: const Text(
-            'Захиалга өгөх',
-            style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700),
-          ),
+    child: FilledButton.icon(
+      onPressed: () => showOrderSheet(context),
+      style: FilledButton.styleFrom(
+        backgroundColor: KColors.green,
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        elevation: 8,
+        shadowColor: KColors.green,
+      ),
+      icon: const Icon(Icons.add, color: Colors.white, size: 28),
+      label: const Text(
+        'Захиалга өгөх',
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 19,
+          fontWeight: FontWeight.w700,
         ),
-      );
+      ),
+    ),
+  );
 }
 
 // ============================================================
@@ -3340,7 +3724,10 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: KColors.card,
         title: const Text('Гарах уу?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Үгүй')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Үгүй'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: KColors.red),
             onPressed: () => Navigator.pop(ctx, true),
@@ -3358,12 +3745,36 @@ class ProfileScreen extends StatelessWidget {
       listenable: app,
       builder: (context, _) {
         final menu = <(IconData, String, VoidCallback)>[
-          (Icons.notifications_none, 'Мэдэгдэл', () => _go(context, const MessagesScreen())),
-          (Icons.person_outline, 'Хувийн мэдээлэл', () => _go(context, const PersonalInfoScreen())),
-          (Icons.bookmark_border, 'Хадгалсан бараа', () => _go(context, const SavedScreen())),
-          (Icons.access_time, 'Гүйлгээний түүх', () => _go(context, const TxnScreen())),
-          (Icons.hourglass_empty, 'Арилжааны түүх', () => _go(context, const TradeHistoryScreen())),
-          (Icons.settings_outlined, 'Тохиргоо', () => _go(context, const SettingsScreen())),
+          (
+            Icons.notifications_none,
+            'Мэдэгдэл',
+            () => _go(context, const MessagesScreen()),
+          ),
+          (
+            Icons.person_outline,
+            'Хувийн мэдээлэл',
+            () => _go(context, const PersonalInfoScreen()),
+          ),
+          (
+            Icons.bookmark_border,
+            'Хадгалсан бараа',
+            () => _go(context, const SavedScreen()),
+          ),
+          (
+            Icons.access_time,
+            'Гүйлгээний түүх',
+            () => _go(context, const TxnScreen()),
+          ),
+          (
+            Icons.hourglass_empty,
+            'Арилжааны түүх',
+            () => _go(context, const TradeHistoryScreen()),
+          ),
+          (
+            Icons.settings_outlined,
+            'Тохиргоо',
+            () => _go(context, const SettingsScreen()),
+          ),
           (Icons.logout, 'Гарах', () => _logout(context)),
         ];
 
@@ -3405,14 +3816,23 @@ class ProfileScreen extends StatelessWidget {
                                     children: [
                                       Expanded(
                                         child: Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 6,
+                                          ),
                                           decoration: BoxDecoration(
                                             color: KColors.bgDark,
-                                            borderRadius: BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
                                           ),
                                           child: Row(
                                             children: [
-                                              const Icon(Icons.bolt, color: KColors.greenText, size: 22),
+                                              const Icon(
+                                                Icons.bolt,
+                                                color: KColors.greenText,
+                                                size: 22,
+                                              ),
                                               const SizedBox(width: 6),
                                               Text(
                                                 '${app.points}',
@@ -3428,10 +3848,17 @@ class ProfileScreen extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 10),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 6,
+                                        ),
                                         decoration: BoxDecoration(
-                                          border: Border.all(color: KColors.textGrey),
-                                          borderRadius: BorderRadius.circular(10),
+                                          border: Border.all(
+                                            color: KColors.textGrey,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
                                         ),
                                         child: Text(
                                           'Түвшин ${app.level}',
@@ -3447,8 +3874,18 @@ class ProfileScreen extends StatelessWidget {
                                   const SizedBox(height: 10),
                                   Row(
                                     children: [
-                                      Expanded(child: _MiniStat('Арилжааны хувь', app.tradeRate)),
-                                      Expanded(child: _MiniStat('Нийт арилжаа', '${app.doneTrades}')),
+                                      Expanded(
+                                        child: _MiniStat(
+                                          'Арилжааны хувь',
+                                          app.tradeRate,
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: _MiniStat(
+                                          'Нийт арилжаа',
+                                          '${app.doneTrades}',
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -3462,7 +3899,10 @@ class ProfileScreen extends StatelessWidget {
                         children: [
                           Container(
                             constraints: const BoxConstraints(maxWidth: 130),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
                             decoration: BoxDecoration(
                               color: KColors.panel,
                               borderRadius: BorderRadius.circular(12),
@@ -3471,30 +3911,43 @@ class ProfileScreen extends StatelessWidget {
                               app.username,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                Clipboard.setData(ClipboardData(text: app.steamId));
+                                Clipboard.setData(
+                                  ClipboardData(text: app.steamId),
+                                );
                                 toast(context, 'Steam ID хуулагдлаа');
                               },
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
                                 decoration: BoxDecoration(
                                   color: KColors.panel,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Row(
                                   children: [
-                                    const Text('Steam ID: ', style: TextStyle(color: KColors.textGrey)),
+                                    const Text(
+                                      'Steam ID: ',
+                                      style: TextStyle(color: KColors.textGrey),
+                                    ),
                                     Expanded(
                                       child: Text(
                                         app.steamId,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(color: KColors.greenText),
+                                        style: const TextStyle(
+                                          color: KColors.greenText,
+                                        ),
                                       ),
                                     ),
                                     const Icon(Icons.copy, size: 18),
@@ -3515,11 +3968,29 @@ class ProfileScreen extends StatelessWidget {
                         child: IntrinsicHeight(
                           child: Row(
                             children: [
-                              Expanded(child: _Balance('Царцаасан', app.frozen, KColors.red)),
+                              Expanded(
+                                child: _Balance(
+                                  'Царцаасан',
+                                  app.frozen,
+                                  KColors.red,
+                                ),
+                              ),
                               const VerticalDivider(color: KColors.textGrey),
-                              Expanded(child: _Balance('Хүлээгдэж буй', app.pending, KColors.greenText)),
+                              Expanded(
+                                child: _Balance(
+                                  'Хүлээгдэж буй',
+                                  app.pending,
+                                  KColors.greenText,
+                                ),
+                              ),
                               const VerticalDivider(color: KColors.textGrey),
-                              Expanded(child: _Balance('Үлдэгдэл', app.wallet, Colors.white)),
+                              Expanded(
+                                child: _Balance(
+                                  'Үлдэгдэл',
+                                  app.wallet,
+                                  Colors.white,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -3530,19 +4001,34 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    Expanded(child: _bigBtn('Цэнэглэх', () => showMoneyDialog(context, deposit: true))),
+                    Expanded(
+                      child: _bigBtn(
+                        'Цэнэглэх',
+                        () => showMoneyDialog(context, deposit: true),
+                      ),
+                    ),
                     const SizedBox(width: 10),
-                    Expanded(child: _bigBtn('Татах', () => showMoneyDialog(context, deposit: false))),
+                    Expanded(
+                      child: _bigBtn(
+                        'Татах',
+                        () => showMoneyDialog(context, deposit: false),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
                 ...menu.map(
                   (m) => Container(
                     decoration: const BoxDecoration(
-                      border: Border(bottom: BorderSide(color: KColors.divider)),
+                      border: Border(
+                        bottom: BorderSide(color: KColors.divider),
+                      ),
                     ),
                     child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 4,
+                      ),
                       leading: Icon(m.$1, size: 28, color: Colors.white),
                       title: Text(m.$2, style: const TextStyle(fontSize: 17)),
                       trailing: Row(
@@ -3566,17 +4052,21 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _bigBtn(String label, VoidCallback onTap) => TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          backgroundColor: KColors.bgDark,
-          minimumSize: const Size.fromHeight(58),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
-        ),
-      );
+    onPressed: onTap,
+    style: TextButton.styleFrom(
+      backgroundColor: KColors.bgDark,
+      minimumSize: const Size.fromHeight(58),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+    child: Text(
+      label,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 18,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+  );
 }
 
 class _MiniStat extends StatelessWidget {
@@ -3586,15 +4076,20 @@ class _MiniStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: KColors.textGrey, fontSize: 13)),
-          Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: KColors.textGrey, fontSize: 13),
+      ),
+      Text(
+        value,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+    ],
+  );
 }
 
 class _Balance extends StatelessWidget {
@@ -3605,18 +4100,22 @@ class _Balance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          Text(label, textAlign: TextAlign.center, style: TextStyle(color: color, fontSize: 13)),
-          const SizedBox(height: 8),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              formatMnt(value),
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-            ),
-          ),
-        ],
-      );
+    children: [
+      Text(
+        label,
+        textAlign: TextAlign.center,
+        style: TextStyle(color: color, fontSize: 13),
+      ),
+      const SizedBox(height: 8),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          formatMnt(value),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+        ),
+      ),
+    ],
+  );
 }
 
 // ============================================================
@@ -3624,10 +4123,10 @@ class _Balance extends StatelessWidget {
 // ============================================================
 
 AppBar _subBar(String title, {List<Widget>? actions}) => AppBar(
-      backgroundColor: KColors.bgDark,
-      title: Text(title),
-      actions: actions,
-    );
+  backgroundColor: KColors.bgDark,
+  title: Text(title),
+  actions: actions,
+);
 
 class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
@@ -3636,7 +4135,8 @@ class MessagesScreen extends StatefulWidget {
   State<MessagesScreen> createState() => _MessagesScreenState();
 }
 
-class _MessagesScreenState extends State<MessagesScreen> with AppAware<MessagesScreen> {
+class _MessagesScreenState extends State<MessagesScreen>
+    with AppAware<MessagesScreen> {
   @override
   void initState() {
     super.initState();
@@ -3652,21 +4152,32 @@ class _MessagesScreenState extends State<MessagesScreen> with AppAware<MessagesS
     return Scaffold(
       appBar: _subBar('Мэдэгдэл'),
       body: list.isEmpty
-          ? const EmptyState(text: 'Мэдэгдэл алга', icon: Icons.notifications_off)
+          ? const EmptyState(
+              text: 'Мэдэгдэл алга',
+              icon: Icons.notifications_off,
+            )
           : ListView(
               padding: const EdgeInsets.all(12),
               children: list
                   .map(
                     (m) => Card(
-                      color: m.read ? KColors.card : KColors.greenDark.withOpacity(0.45),
+                      color: m.read
+                          ? KColors.card
+                          : KColors.greenDark.withOpacity(0.45),
                       child: ListTile(
                         leading: Icon(
-                          m.read ? Icons.notifications_none : Icons.notifications_active,
+                          m.read
+                              ? Icons.notifications_none
+                              : Icons.notifications_active,
                           color: m.read ? KColors.textGrey : KColors.greenText,
                         ),
                         title: Text(
                           m.title,
-                          style: TextStyle(fontWeight: m.read ? FontWeight.w500 : FontWeight.w800),
+                          style: TextStyle(
+                            fontWeight: m.read
+                                ? FontWeight.w500
+                                : FontWeight.w800,
+                          ),
                         ),
                         subtitle: Text(
                           '${m.body}\n${fmtDate(m.date)}',
@@ -3714,9 +4225,9 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
   }
 
   Widget _label(String t) => Padding(
-        padding: const EdgeInsets.only(bottom: 6, top: 14),
-        child: Text(t, style: const TextStyle(color: KColors.textGrey)),
-      );
+    padding: const EdgeInsets.only(bottom: 6, top: 14),
+    child: Text(t, style: const TextStyle(color: KColors.textGrey)),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -3738,7 +4249,10 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
               color: KColors.field,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Text(app.steamId, style: const TextStyle(color: KColors.textGrey)),
+            child: Text(
+              app.steamId,
+              style: const TextStyle(color: KColors.textGrey),
+            ),
           ),
           const SizedBox(height: 28),
           FilledButton(
@@ -3747,7 +4261,10 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
               backgroundColor: KColors.green,
               minimumSize: const Size.fromHeight(52),
             ),
-            child: const Text('Хадгалах', style: TextStyle(color: Colors.white, fontSize: 17)),
+            child: const Text(
+              'Хадгалах',
+              style: TextStyle(color: Colors.white, fontSize: 17),
+            ),
           ),
         ],
       ),
@@ -3770,7 +4287,8 @@ class _SavedScreenState extends State<SavedScreen> with AppAware<SavedScreen> {
       appBar: _subBar('Хадгалсан бараа'),
       body: items.isEmpty
           ? const EmptyState(
-              text: 'Хадгалсан бараа алга.\nБарааны дэлгэрэнгүйгээс хадгалах тэмдэг дарна.',
+              text:
+                  'Хадгалсан бараа алга.\nБарааны дэлгэрэнгүйгээс хадгалах тэмдэг дарна.',
               icon: Icons.bookmark_border,
             )
           : ItemGrid(
@@ -3798,7 +4316,10 @@ class _TxnScreenState extends State<TxnScreen> with AppAware<TxnScreen> {
     return Scaffold(
       appBar: _subBar('Гүйлгээний түүх'),
       body: list.isEmpty
-          ? const EmptyState(text: 'Гүйлгээ хийгдээгүй байна', icon: Icons.receipt_long)
+          ? const EmptyState(
+              text: 'Гүйлгээ хийгдээгүй байна',
+              icon: Icons.receipt_long,
+            )
           : ListView(
               padding: const EdgeInsets.all(12),
               children: list.map((t) {
@@ -3809,13 +4330,27 @@ class _TxnScreenState extends State<TxnScreen> with AppAware<TxnScreen> {
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor: color.withOpacity(0.15),
-                      child: Icon(plus ? Icons.south_west : Icons.north_east, color: color, size: 20),
+                      child: Icon(
+                        plus ? Icons.south_west : Icons.north_east,
+                        color: color,
+                        size: 20,
+                      ),
                     ),
-                    title: Text(t.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(fmtDate(t.date), style: const TextStyle(color: KColors.textGrey)),
+                    title: Text(
+                      t.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      fmtDate(t.date),
+                      style: const TextStyle(color: KColors.textGrey),
+                    ),
                     trailing: Text(
                       '${plus ? '+' : ''}${formatMnt(t.amount)}',
-                      style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: color,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 );
@@ -3832,14 +4367,18 @@ class TradeHistoryScreen extends StatefulWidget {
   State<TradeHistoryScreen> createState() => _TradeHistoryScreenState();
 }
 
-class _TradeHistoryScreenState extends State<TradeHistoryScreen> with AppAware<TradeHistoryScreen> {
+class _TradeHistoryScreenState extends State<TradeHistoryScreen>
+    with AppAware<TradeHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final list = app.trades;
     return Scaffold(
       appBar: _subBar('Арилжааны түүх'),
       body: list.isEmpty
-          ? const EmptyState(text: 'Арилжаа хийгдээгүй байна', icon: Icons.hourglass_empty)
+          ? const EmptyState(
+              text: 'Арилжаа хийгдээгүй байна',
+              icon: Icons.hourglass_empty,
+            )
           : ListView(
               padding: const EdgeInsets.all(12),
               children: list.map((t) => TradeTile(t)).toList(),
@@ -3855,7 +4394,8 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> with AppAware<SettingsScreen> {
+class _SettingsScreenState extends State<SettingsScreen>
+    with AppAware<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
